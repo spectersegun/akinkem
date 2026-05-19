@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body { font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: #fafafa; color: #0a0a0a; transition: background-color .2s ease, color .2s ease; }
+  body.dark { background: #0a0a0a; color: #fafafa; }
+  ::selection { background: #5328D3; color: white; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid #5328D3; outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .font-serif-i { font-family: var(--font-instrument), Georgia, serif; font-style: italic; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .ph-stripe {
+    background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.04) 0 8px, rgba(0,0,0,0) 8px 16px);
+  }
+  .dark .ph-stripe {
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 8px, rgba(255,255,255,0) 8px 16px);
+  }
+
+  .hero-grad {
+    background:
+      radial-gradient(80% 60% at 80% 10%, rgba(83,40,211,.18), transparent 60%),
+      radial-gradient(60% 80% at 10% 100%, rgba(83,40,211,.12), transparent 60%);
+  }
+  .dark .hero-grad {
+    background:
+      radial-gradient(80% 60% at 80% 10%, rgba(83,40,211,.35), transparent 60%),
+      radial-gradient(60% 80% at 10% 100%, rgba(83,40,211,.22), transparent 60%);
+  }
+
+  .img-shimmer { background: linear-gradient(90deg, #f0f0f0 0%, #f8f8f8 50%, #f0f0f0 100%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+  .dark .img-shimmer { background: linear-gradient(90deg, #1a1a1a 0%, #232323 50%, #1a1a1a 100%); }
+
+  .car-card-img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .car-card:hover .car-card-img { transform: scale(1.05); }
+}
+
+input[type="range"] { -webkit-appearance: none; height: 4px; border-radius: 999px; background: #e5e5e5; }
+.dark input[type="range"] { background: #262626; }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #5328D3; cursor: pointer; box-shadow: 0 0 0 4px rgba(83,40,211,.12);
+}
